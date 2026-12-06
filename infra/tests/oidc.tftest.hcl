@@ -38,8 +38,8 @@ variables {
   talos_image_extensions  = []
   talos_image_kernel_args = []
   nodes = [
-    { ip = "192.0.2.11", mac = "02:00:00:00:00:11", disk = "/dev/sda", type = "controlplane" },
-    { ip = "192.0.2.12", mac = "02:00:00:00:00:12", disk = "/dev/sda", type = "worker" },
+    { hostname = "fixture-controlplane", ip = "192.0.2.11", mac = "02:00:00:00:00:11", disk = "/dev/sda", type = "controlplane" },
+    { hostname = "fixture-worker", ip = "192.0.2.12", mac = "02:00:00:00:00:12", disk = "/dev/sda", type = "worker" },
   ]
 }
 
@@ -47,28 +47,34 @@ run "public_issuer_and_private_metadata_reads" {
   command = plan
 
   assert {
-    condition     = yamldecode(data.talos_machine_configuration.this["02:00:00:00:00:11"].config_patches[3]).issuer.issuerURL == "https://oidc.example.com"
-    error_message = "One apply must converge directly to the public issuer."
+    # Match the complete patch without depending on its position or the unknown installer URL.
+    condition = contains(data.talos_machine_configuration.this["02:00:00:00:00:11"].config_patches, yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeServiceAccountConfig"
+      issuer     = { issuerURL = "https://oidc.example.com" }
+      accepted = {
+        issuers   = ["https://192.0.2.10:6443"]
+        audiences = ["https://192.0.2.10:6443", "https://oidc.example.com"]
+      }
+    }))
+    error_message = "Control planes must use the public issuer without replacing the signing key, accept only the legacy compatibility issuer, and retain both API audiences."
   }
 
   assert {
-    condition     = !can(yamldecode(data.talos_machine_configuration.this["02:00:00:00:00:11"].config_patches[3]).issuer.privateKey)
-    error_message = "OIDC patches must not replace the generated signing key."
+    condition = alltrue([
+      for node in var.nodes : contains(data.talos_machine_configuration.this[node.mac].config_patches, yamlencode({
+        apiVersion = "v1alpha1"
+        kind       = "HostnameConfig"
+        auto       = "off"
+        hostname   = node.hostname
+      }))
+    ])
+    error_message = "Every node must retain its configured hostname."
   }
 
   assert {
-    condition     = yamldecode(data.talos_machine_configuration.this["02:00:00:00:00:11"].config_patches[3]).accepted.issuers == ["https://192.0.2.10:6443"]
-    error_message = "Only the legacy issuer belongs in accepted.issuers; Talos adds the issuing URL automatically and duplicates crash kube-apiserver."
-  }
-
-  assert {
-    condition     = toset(yamldecode(data.talos_machine_configuration.this["02:00:00:00:00:11"].config_patches[3]).accepted.audiences) == toset(["https://192.0.2.10:6443", "https://oidc.example.com"])
-    error_message = "Both old and new API audiences must remain accepted."
-  }
-
-  assert {
-    condition     = length(data.talos_machine_configuration.this["02:00:00:00:00:12"].config_patches) == 2
-    error_message = "Workers must not receive service-account issuer patches."
+    condition     = length(data.talos_machine_configuration.this["02:00:00:00:00:12"].config_patches) == 3
+    error_message = "Workers must receive only hostname, inline-manifest, and unattended-install patches, without control-plane issuer patches."
   }
 
   assert {
