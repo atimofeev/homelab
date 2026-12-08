@@ -1,4 +1,4 @@
-name: PR Review
+name: pr-review
 
 on:
   pull_request:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   review:
-    name: PR Agent review
+    name: pr-agent-execution
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
@@ -34,6 +34,7 @@ jobs:
           PR_REVIEWER__REQUIRE_RISK_ASSESSMENT: 'true'
           PR_REVIEWER__REQUIRE_MERGE_RECOMMENDATION: 'true'
           PR_REVIEWER__PUBLISH_MERGE_RECOMMENDATION_STATUS: 'true'
+          PR_REVIEWER__MAX_PREVIOUS_FINDINGS_CHARS: '20000'
           PR_REVIEWER__EXTRA_INSTRUCTIONS: >-
             Review this change for homelab operational risk, especially dependency
             and infrastructure upgrades. Identify exact version and configuration
@@ -43,3 +44,6 @@ jobs:
             claim upstream release notes were checked unless they were supplied.
             Return changes_required for concrete issues that should block the
             change, and needs_review when evidence is insufficient.
+            Respect resolved review discussions and their replies. Do not repeat
+            a dismissed concern under different wording unless the new diff
+            introduces concrete evidence that invalidates the previous resolution.

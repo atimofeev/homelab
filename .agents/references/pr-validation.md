@@ -45,7 +45,18 @@ infrastructure-upgrade instructions. The job receives only `GITHUB_TOKEN` and
 `DEEPSEEK_API_KEY`; it has no infrastructure credentials and does not execute
 the PR's test or build commands.
 
-The reviewer also publishes a SHA-scoped `PR Agent - Review` check:
+PR-Agent's native finding history includes resolved review threads and their
+latest replies. The workflow increases its context budget to 20,000 characters
+and instructs the reviewer not to repeat dismissed concerns without new evidence
+in the diff. This reduces repetition but does not guarantee semantic deduplication.
+
+The `pr-review` workflow exposes two separate checks:
+
+- `pr-agent-execution`: the GitHub Actions job that runs the reviewer.
+- `PR Agent - Review`: the reviewer's SHA-scoped merge recommendation, using
+  PR-Agent's native check name.
+
+The verdict conclusions are:
 
 - `no_concerns_found` is a successful check.
 - `needs_review` is a GitHub check run with a `neutral` conclusion, not a
