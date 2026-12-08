@@ -27,23 +27,32 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           CONFIG__MODEL: deepseek/deepseek-v4-flash
           CONFIG__FALLBACK_MODELS: '["deepseek/deepseek-v4-pro"]'
+          CONFIG__MAX_DESCRIPTION_TOKENS: '4000'
           GITHUB_ACTION_CONFIG__AUTO_REVIEW: 'true'
           GITHUB_ACTION_CONFIG__AUTO_DESCRIBE: 'false'
           GITHUB_ACTION_CONFIG__AUTO_IMPROVE: 'false'
           GITHUB_ACTION_CONFIG__PR_ACTIONS: '["opened", "reopened", "ready_for_review", "synchronize"]'
-          PR_REVIEWER__REQUIRE_RISK_ASSESSMENT: 'true'
-          PR_REVIEWER__REQUIRE_MERGE_RECOMMENDATION: 'true'
-          PR_REVIEWER__PUBLISH_MERGE_RECOMMENDATION_STATUS: 'true'
+          PR_REVIEWER__PUBLISH_OUTPUT_NO_SUGGESTIONS: 'false'
+          PR_REVIEWER__REQUIRE_ESTIMATE_EFFORT_TO_REVIEW: 'false'
+          PR_REVIEWER__ENABLE_REVIEW_LABELS_EFFORT: 'false'
+          PR_REVIEWER__REQUIRE_TESTS_REVIEW: 'false'
+          PR_REVIEWER__REQUIRE_RISK_ASSESSMENT: 'false'
+          PR_REVIEWER__REQUIRE_MERGE_RECOMMENDATION: 'false'
+          PR_REVIEWER__PUBLISH_MERGE_RECOMMENDATION_STATUS: 'false'
           PR_REVIEWER__MAX_PREVIOUS_FINDINGS_CHARS: '20000'
           PR_REVIEWER__EXTRA_INSTRUCTIONS: >-
-            Review this change for homelab operational risk, especially dependency
-            and infrastructure upgrades. Identify exact version and configuration
-            changes. Check for visible CRD/API compatibility, storage or database
-            migrations, RBAC/security regressions, network exposure, probe/resource
-            changes, and rollback concerns. Separate facts from speculation; do not
-            claim upstream release notes were checked unless they were supplied.
-            Return changes_required for concrete issues that should block the
-            change, and needs_review when evidence is insufficient.
+            Review this change for concrete homelab operational problems introduced
+            by the diff, especially dependency and infrastructure upgrades. Report
+            only findings supported by supplied source evidence and applicable
+            repository configuration. Explain the evidence, affected configuration,
+            and concrete consequence. Missing release notes, hypothetical migrations,
+            generic compatibility checks, and routine backup or rollback reminders
+            are not findings. Do not restate version bumps or unchanged settings.
+            Do not ask the author to perform research you have not performed, or
+            claim upstream sources were checked unless their contents were supplied.
+            Return no findings when none are substantiated. Disclose unavailable
+            evidence only as a concise coverage limitation, not an inline finding
+            or a claim that the upgrade is safe.
             Respect resolved review discussions and their replies. Do not repeat
             a dismissed concern under different wording unless the new diff
             introduces concrete evidence that invalidates the previous resolution.
