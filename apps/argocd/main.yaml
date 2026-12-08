@@ -9,7 +9,7 @@ spec:
   sources:
     - repoURL: https://argoproj.github.io/argo-helm
       chart: argo-cd
-      targetRevision: 10.20.5
+      targetRevision: 10.20.6
       helm:
         releaseName: argo-cd
         valuesObject:
