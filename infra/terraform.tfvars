@@ -3,7 +3,7 @@ kubeconfig_path    = "~/.kube/homelab.yaml"
 talosconfig_path   = "~/.talos/config"
 talos_cluster_name = "homelab"
 talos_api_vip      = "192.168.88.51"
-talos_version      = "v1.14.7"
+talos_version      = "v1.14.8"
 kubernetes_version = "v1.37.4"
 talos_config_patches = [
   ({
