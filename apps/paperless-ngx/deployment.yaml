@@ -57,11 +57,6 @@ spec:
                 secretKeyRef:
                   name: paperless-django-secret
                   key: password
-            - name: PAPERLESS_ADMIN_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: paperless-admin-secret
-                  key: password
             - name: PAPERLESS_DBPASS
               valueFrom:
                 secretKeyRef:
