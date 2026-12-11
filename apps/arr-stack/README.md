@@ -115,7 +115,7 @@ apps/arr-stack/
 
 - **Media volume:** existing `single-replica` StorageClass + one **250Gi ReadWriteMany** PVC `arr-media` in `arr-stack`. RWX lets pods schedule on any node — Longhorn 1.12 serves RWX via share-manager (NFSv4).
 - **Capacity reality:** each node's Longhorn disk is ~463Gi maximum / ~418Gi available, 3 nodes. The 250Gi media volume fits; do **not** plan for multi-TB. Grow later via `allowVolumeExpansion: true`.
-- **Config PVCs** (Radarr/Sonarr/Prowlarr/Bazarr/Jellyfin configs, SQLite DBs): small RWO on default `longhorn` StorageClass (3 replicas) — pattern in `apps/tandoor-recipes/pvc.yaml`.
+- **Config PVCs** (Radarr/Sonarr/Prowlarr/Bazarr/Jellyfin configs, SQLite DBs): small RWO on default `longhorn` StorageClass (3 replicas) — pattern in `apps/paperless-ngx/pvc.yaml`.
 - **PVC protection:** every PVC manifest carries `argocd.argoproj.io/sync-options: Delete=false,Prune=false` — data must survive syncs and Application deletion. Do not use ApplicationSet-only preservation fields on these plain Applications.
 
 ```yaml

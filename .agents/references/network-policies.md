@@ -54,7 +54,6 @@ See `apps/argocd/README.md` before transferring the former root state into infra
 
 Preserve existing Blocky API, oauth2-proxy, Paperless server/MCP/Valkey, Bitwarden
 SDK, ArgoCD Redis/repo-server, and chart-managed Longhorn storage policies.
-Tandoor is excluded from this hardening scope.
 
 BentoPDF and Vert serve static nginx files without proxy upstreams. Browser-side
 conversion and downloads do not require pod egress. Reply traffic to allowed
