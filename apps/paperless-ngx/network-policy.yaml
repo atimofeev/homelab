@@ -18,13 +18,8 @@ spec:
   policyTypes:
     - Ingress
     - Egress
-  ingress:
-    # Keep HTTP MCP private. Add a narrower agent namespace selector when agent is deployed.
-    - from:
-        - podSelector: {}
-      ports:
-        - protocol: TCP
-          port: 3000
+  # Access is through Kubernetes port-forward, not ordinary pod networking.
+  ingress: []
   egress:
     - to:
         - namespaceSelector:

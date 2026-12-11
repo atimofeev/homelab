@@ -36,15 +36,6 @@ spec:
       ports:
         - protocol: TCP
           port: 8000
-    - from:
-        - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: paperless-ngx
-              app.kubernetes.io/instance: paperless-ngx
-              app.kubernetes.io/component: api-token-bootstrap
-      ports:
-        - protocol: TCP
-          port: 8000
   egress:
     - to:
         - namespaceSelector:

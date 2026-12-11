@@ -13,6 +13,7 @@ metadata:
 
 data:
   PAPERLESS_URL: https://paperless.prosto.dev
+  PAPERLESS_ALLOWED_HOSTS: localhost,127.0.0.1,[::1],paperless.prosto.dev,paperless-ngx
   PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
   PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS: "true"
   PAPERLESS_DISABLE_REGULAR_LOGIN: "false"
