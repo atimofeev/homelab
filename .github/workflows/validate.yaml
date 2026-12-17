@@ -69,14 +69,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Initialize provider schemas without accessing state
-        uses: docker://ghcr.io/opentofu/opentofu:1.13.11@sha256:5223c0208298aa2af371ed072cb2401b60823c5508e56060d0b89d60c19a691f
+        uses: docker://ghcr.io/opentofu/opentofu:1.13.12@sha256:3e0947935fed2fbb8c996e9b299634bb38975b210d53b0bacc7a31dd3db5dd73
         with:
           args: -chdir=${{ matrix.directory }} init -backend=false -input=false -no-color
       - name: Validate OpenTofu
-        uses: docker://ghcr.io/opentofu/opentofu:1.13.11@sha256:5223c0208298aa2af371ed072cb2401b60823c5508e56060d0b89d60c19a691f
+        uses: docker://ghcr.io/opentofu/opentofu:1.13.12@sha256:3e0947935fed2fbb8c996e9b299634bb38975b210d53b0bacc7a31dd3db5dd73
         with:
           args: -chdir=${{ matrix.directory }} validate -no-color
       - name: Test OIDC configuration with mocked providers
-        uses: docker://ghcr.io/opentofu/opentofu:1.13.11@sha256:5223c0208298aa2af371ed072cb2401b60823c5508e56060d0b89d60c19a691f
+        uses: docker://ghcr.io/opentofu/opentofu:1.13.12@sha256:3e0947935fed2fbb8c996e9b299634bb38975b210d53b0bacc7a31dd3db5dd73
         with:
           args: -chdir=${{ matrix.directory }} test -filter=tests/oidc.tftest.hcl -no-color
