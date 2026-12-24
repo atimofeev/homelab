@@ -33,7 +33,7 @@ jobs:
           GITHUB_ACTION_CONFIG__AUTO_DESCRIBE: 'false'
           GITHUB_ACTION_CONFIG__AUTO_IMPROVE: 'false'
           GITHUB_ACTION_CONFIG__PR_ACTIONS: '["opened", "reopened", "ready_for_review", "synchronize"]'
-          PR_REVIEWER__PUBLISH_OUTPUT_NO_SUGGESTIONS: 'false'
+          PR_REVIEWER__PUBLISH_OUTPUT_NO_SUGGESTIONS: 'true'
           PR_REVIEWER__REQUIRE_ESTIMATE_EFFORT_TO_REVIEW: 'false'
           PR_REVIEWER__ENABLE_REVIEW_LABELS_EFFORT: 'false'
           PR_REVIEWER__REQUIRE_TESTS_REVIEW: 'false'
