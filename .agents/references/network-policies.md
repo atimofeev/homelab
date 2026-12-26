@@ -24,7 +24,7 @@ server/ApplicationSet policies from `apps/argocd/network-policies.yaml`. Keep
 the Application and Helm release name `argo-cd` to preserve resource identity.
 `infra/argocd.tf` includes the same local policies through Helm `extraObjects` for
 the initial seed; `ignore_changes = all` prevents later Helm reconciliation.
-See `apps/argocd/README.md` before transferring the former root state into infra.
+See the [ArgoCD state transfer procedure](argocd-lifecycle.md#existing-cluster-transfer-state-before-applying) before transferring the former root state into infra.
 
 ## Declared Traffic
 

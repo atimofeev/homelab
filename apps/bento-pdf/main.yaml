@@ -5,6 +5,8 @@ kind: Application
 metadata:
   name: bento-pdf
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
   annotations:
     argocd.argoproj.io/sync-wave: "0"
 
@@ -23,5 +25,8 @@ spec:
     automated:
       prune: true
       selfHeal: true
+    managedNamespaceMetadata:
+      annotations:
+        argocd.argoproj.io/tracking-id: "bento-pdf:/Namespace:/bento-pdf"
     syncOptions:
       - CreateNamespace=true

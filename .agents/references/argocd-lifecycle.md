@@ -15,6 +15,29 @@ After bootstrap, `apps/argocd/main.yaml` manages ArgoCD and its local policies.
 installer for that plain Application. Names stay unchanged, and neither
 Application has a cascading-deletion finalizer.
 
+## Retiring applications
+
+Sync the lifecycle policy **before** removing a child from Git. Verify its live
+`metadata.finalizers` includes `resources-finalizer.argocd.argoproj.io`. The parent's
+prune removes the Application; the child's finalizer removes its tracked resources.
+Do not cascade either Argo CD Application or the nested arr-stack parent.
+
+- Use foreground deletion on leaf Applications. For stateful or infrastructure
+  children set `argocd.argoproj.io/sync-options: Prune=confirm` on the Application.
+  Review the **parent's entire prune set** before approving. This gate does not
+  protect direct Application deletes. Back up data and check the actual PVC
+  and operator retention policies first; a database CR can own its volumes.
+- Remove custom resources and verify finalizers clear **before** retiring their
+  operator, webhooks or CRDs in a separate sync. Retire nested apps leaf first.
+- Only BentoPDF, Vert and Reloader own their dedicated, stateless namespaces via
+  `managedNamespaceMetadata`. Never track a shared or data-bearing namespace:
+  namespace deletion also removes other apps' resources and retained PVCs.
+- The default project's orphan warnings cover top-level namespaced resources,
+  including some controller-generated objects. Review rather than auto-delete.
+  After retirements and periodically, also check terminating namespaces, orphaned
+  cluster roles/bindings, missing webhook services, unused storage classes and
+  Longhorn orphan records; these are not covered reliably by Argo CD warnings.
+
 ## Fresh cluster
 
 The normal infrastructure apply provisions Talos/Kubernetes, waits for cluster

@@ -6,6 +6,7 @@ metadata:
   name: arr-stack
   namespace: argocd
   annotations:
+    argocd.argoproj.io/sync-options: Prune=confirm
     argocd.argoproj.io/sync-wave: "0"
 
 spec:

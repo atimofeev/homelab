@@ -20,7 +20,7 @@ The Helm provider uses Talos-generated client credentials and the API VIP.
 
 **Before applying to the existing cluster, import its two Helm releases into this
 state and retire their old root-state entries.** Follow the
-[state-transfer procedure](../apps/argocd/README.md). Do not reinstall or destroy
+[state-transfer procedure](../.agents/references/argocd-lifecycle.md#existing-cluster-transfer-state-before-applying). Do not reinstall or destroy
 them. No new bootstrap variables or separate applications backend are needed.
 
 ## Kubernetes API Floating VIP

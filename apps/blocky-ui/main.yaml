@@ -5,6 +5,8 @@ kind: Application
 metadata:
   name: blocky-ui
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
   annotations:
     argocd.argoproj.io/sync-wave: "0"
 

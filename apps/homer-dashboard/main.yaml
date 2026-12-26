@@ -5,6 +5,8 @@ kind: Application
 metadata:
   name: homer-dashboard
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
   annotations:
     argocd.argoproj.io/sync-wave: "-5"
 

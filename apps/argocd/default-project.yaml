@@ -1,0 +1,13 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: default
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+    argocd.argoproj.io/compare-options: ServerSideDiff=true
+spec:
+  # Server-side apply owns monitoring only. Leave the built-in permissions alone.
+  orphanedResources:
+    warn: true

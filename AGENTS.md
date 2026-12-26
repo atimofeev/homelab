@@ -9,7 +9,7 @@ This project manages a Kubernetes-based homelab environment using a declarative 
   - **MikroTik:** Network configuration managed via the `terraform-routeros/routeros` provider.
   - **Cloudflare:** DNS records and external connectivity managed via the `cloudflare/cloudflare` provider.
 - **GitOps:** ArgoCD watches this repository to sync applications into the cluster.
-  - **Bootstrap and self-management:** `infra/argocd.tf` seeds two Helm releases with `ignore_changes = all` and `prevent_destroy = true`. ArgoCD then reconciles itself from `apps/argocd/main.yaml` and its root Application from `apps/argocd-apps/main.yaml`. See `apps/argocd/README.md` for bootstrap and the required existing-state transfer.
+  - **Bootstrap and self-management:** `infra/argocd.tf` seeds two Helm releases with `ignore_changes = all` and `prevent_destroy = true`. ArgoCD then reconciles itself from `apps/argocd/main.yaml` and its root Application from `apps/argocd-apps/main.yaml`.
   - **Waves:** Application deployment uses sync-wave annotations in `apps/*/main.yaml`.
 
 ## Directory Structure
@@ -25,10 +25,14 @@ This project manages a Kubernetes-based homelab environment using a declarative 
 - `infra/argocd.tf`: Creation-only ArgoCD bootstrap, using the existing infrastructure state and chart values from GitOps manifests.
 - `apps/argocd/main.yaml`: Self-managed ArgoCD Helm chart and local policies.
 - `apps/argocd-apps/main.yaml`: Root Application discovering `apps/*/main.yaml`, including itself.
-- `apps/argocd/README.md`: Fresh-cluster bootstrap and safe transfer of the former root state into infra before applying.
+- [ArgoCD lifecycle](.agents/references/argocd-lifecycle.md): Read before bootstrapping ArgoCD, transferring state, changing deletion policies, or retiring applications.
 - `infra/talos.tf`, `infra/cloudflare.tf`, `infra/mikrotik.tf`: Specific infrastructure configurations.
 
 ## Application Conventions
+
+### Application Lifecycle
+
+- Follow [the retirement procedure](.agents/references/argocd-lifecycle.md#retiring-applications) before removing an Application from Git. Sync deletion safeguards first and never give an Application ownership of a shared or data-bearing namespace.
 
 ### Namespace Creation
 

@@ -5,6 +5,10 @@ kind: Application
 metadata:
   name: atuin
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=confirm
 
 spec:
   project: default

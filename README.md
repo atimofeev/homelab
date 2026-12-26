@@ -26,7 +26,7 @@ This repository manages a Kubernetes-based homelab environment using a declarati
 
 1. **Infrastructure:** Navigate to `infra/`, initialize with `tofu init`, and apply configurations.
 2. **Cluster Access:** Use the appropriate `talosconfig` to interact with nodes.
-3. **GitOps:** The infrastructure apply seeds ArgoCD and its root Application. For the existing cluster, [transfer the old release state into infra before applying](apps/argocd/README.md); do not destroy or uninstall it. ArgoCD then synchronizes itself and applications in `apps/` based on defined sync waves:
+3. **GitOps:** The infrastructure apply seeds ArgoCD and its root Application. For the existing cluster, [transfer the old release state into infra before applying](.agents/references/argocd-lifecycle.md#existing-cluster-transfer-state-before-applying); do not destroy or uninstall it. ArgoCD then synchronizes itself and applications in `apps/` based on defined sync waves:
    - **-25** External Secrets Operator, cert-manager
    - **-20** Secrets & Cert resources
    - **-15** Ingress & Gateway-API
