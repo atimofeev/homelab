@@ -49,7 +49,8 @@ resource "helm_release" "argocd_apps" {
   values = [yamlencode({
     applications = {
       (local.argocd_root.metadata.name) = merge(local.argocd_root.spec, {
-        namespace = local.argocd_root.metadata.namespace
+        namespace             = local.argocd_root.metadata.namespace
+        additionalAnnotations = local.argocd_root.metadata.annotations
       })
     }
   })]
