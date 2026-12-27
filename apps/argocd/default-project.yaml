@@ -11,3 +11,11 @@ spec:
   # Server-side apply owns monitoring only. Leave the built-in permissions alone.
   orphanedResources:
     warn: true
+    ignore:
+      # Bootstrap Helm release history and the Redis credential created by the chart's init job.
+      - kind: Secret
+        name: sh.helm.release.v1.argo-cd.v*
+      - kind: Secret
+        name: sh.helm.release.v1.argocd-apps.v*
+      - kind: Secret
+        name: argocd-redis
